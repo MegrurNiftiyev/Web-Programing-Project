@@ -1,57 +1,152 @@
 <!DOCTYPE html>
 <html lang="az">
+
 <head>
   <meta charset="UTF-8">
-  <title>Coffee House</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style/style.css">
   <link rel="stylesheet" href="style/navbar.css">
   <link rel="stylesheet" href="style/hero.css">
-  <link rel="stylesheet" href="style/slider.css">
+  <link rel="stylesheet" href="style/collection.css">
+  <link rel="stylesheet" href="style/about.css">
+  <link rel="stylesheet" href="style/contact.css">
+  <link rel="stylesheet" href="style/footer.css">
+  <link rel="stylesheet" href="style/lightbox.css">
 </head>
+
 <body>
 
   <header class="navbar">
-    <div class="logo">Coffee <span>House</span></div>
-    <ul class="menu">
-      <li><a href="#hero">Ana səhifə</a></li>
-      <li><a href="#about">Haqqımızda</a></li>
-      <li><a href="#menu">Menyu</a></li>
-      <li><a href="#contact">Əlaqə</a></li>
-    </ul>
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">PCForge</a>
+      <nav aria-label="Əsas naviqasiya">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#collection">Kolleksiya</a></li>
+          <li><a href="#about">Haqqımızda</a></li>
+          <li><a href="#contact">Əlaqə</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false"
+        aria-controls="mobileMenu">Menyu</button>
+    </div>
   </header>
 
-  <section id="hero" class="hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <h1>Səhərinizə <span>zövq</span> qatan sadəlik</h1>
-        <p>Seçilmiş qəhvə dənələri, səliqəli dəmləmə və sakit mühit. Hər fincanda təmiz dad və rahatlıq.</p>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button type="button" class="mobile-close" id="mobileClose">Bağla</button>
+    <ul class="mobile-links">
+      <li><a href="#collection">Kolleksiya</a></li>
+      <li><a href="#about">Haqqımızda</a></li>
+      <li><a href="#contact">Əlaqə</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Hər detal yerindədir</h1>
+          <p>Orijinal kompüter komponentləri, rəsmi zəmanət və Bakı daxili sürətli çatdırılma.</p>
+          <a href="#collection" class="text-link">Kolleksiyaya bax →</a>
+        </div>
+        <div class="hero-slider" id="heroSlider"></div>
       </div>
-      <div class="hero-video">
-        <iframe
-          src="https://www.youtube.com/embed/YTYOyY3BxMQ"
-          title="Coffee House Video"
-          allowfullscreen>
-        </iframe>
+    </section>
+
+    <section id="collection" class="collection">
+      <div class="container">
+        <div class="collection-head">
+          <h2>Kolleksiya</h2>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-content">
+          <h2>Haqqımızda</h2>
+          <p>PCForge 2020-ci ildən etibarən Bakıda orijinal kompüter komponentləri təqdim edir. Biz yalnız sınaqdan
+            keçmiş, texniki göstəriciləri şəffaf olan avadanlıqlarla işləyirik.</p>
+          <p>Mağazamızdakı hər bir prosessor, qrafik kart, yaddaş modulu və ana plata rəsmi zəmanətlə satılır və
+            quraşdırmadan öncə mütəxəssislərimiz tərəfindən yoxlanılır.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Əlaqə</h2>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-label">Ünvan</span>
+              <p>Nizami küç. 15, Bakı</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">İş saatları</span>
+              <p>Bazar ertəsi - Şənbə, 10:00 - 20:00</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Telefon</span>
+              <p>+994 50 123 45 67</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">E-poçt</span>
+              <p>info@pcforge.az</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="userName">Ad</label>
+            <input type="text" id="userName" name="userName" required>
+          </div>
+          <div class="form-group">
+            <label for="userEmail">E-poçt</label>
+            <input type="email" id="userEmail" name="userEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="userMsg">Mesaj</label>
+            <textarea id="userMsg" name="userMsg" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Göndər</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 PCForge</p>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbTitle">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lbClose">Bağla</button>
+      <div class="lightbox-grid">
+        <div class="lightbox-image">
+          <img id="lbImg" src="" alt="" onerror="this.style.opacity='0'">
+        </div>
+        <div class="lightbox-info">
+          <span class="lb-cat" id="lbCat"></span>
+          <h2 id="lbTitle"></h2>
+          <ul class="lb-specs" id="lbSpecs"></ul>
+          <p class="lb-price" id="lbPrice"></p>
+        </div>
       </div>
     </div>
-
-    <div class="slider-box">
-      <div class="slider-track" id="sliderTrack"></div>
-    </div>
-  </section>
-
-  <section id="about">
-    <h2>Haqqımızda</h2>
-  </section>
-
-  <section id="menu">
-    <h2>Menyu</h2>
-  </section>
-
-  <section id="contact">
-    <h2>Əlaqə</h2>
-  </section>
+  </div>
 
   <script src="scripts/script.js"></script>
 </body>
+
 </html>
